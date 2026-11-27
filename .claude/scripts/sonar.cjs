@@ -21,6 +21,22 @@ function list(values, label) {
   return values.join(',');
 }
 
+// Token lookup (SCOUT-639): SONAR_TOKEN, then <repo>/.claude/sonar.token, then the main clone's copy
+// (a git worktree has no git-ignored token of its own). Never printed.
+function readSonarToken() {
+  if (process.env.SONAR_TOKEN && process.env.SONAR_TOKEN.trim()) return process.env.SONAR_TOKEN.trim();
+  const candidates = [path.join(root, '.claude', 'sonar.token')];
+  const common = spawnSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: root, encoding: 'utf8' });
+  if (common.status === 0 && common.stdout.trim()) candidates.push(path.join(path.dirname(common.stdout.trim()), '.claude', 'sonar.token'));
+  for (const file of candidates) {
+    if (fs.existsSync(file)) {
+      const token = fs.readFileSync(file, 'utf8').trim();
+      if (token) return token;
+    }
+  }
+  return '';
+}
+
 try {
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
   const url = new URL(config.hostUrl);
@@ -57,9 +73,11 @@ try {
   // In a git worktree `.git` is a file pointing into the main checkout, which the scanner container cannot resolve: skip SCM there.
   if (fs.statSync(path.join(root, '.git')).isFile()) optionalArgs.push('-Dsonar.scm.disabled=true');
 
-  const tokenFile = path.join(root, '.claude', 'sonar.token');
-  const token = process.env.SONAR_TOKEN || fs.readFileSync(tokenFile, 'utf8').trim();
-  if (!token) throw new Error('Missing SonarQube token');
+  const token = readSonarToken();
+  if (!token) {
+    console.log('PRECONDITION: SonarQube token missing. Set SONAR_TOKEN or create .claude/sonar.token (git-ignored; in a worktree the main clone copy is used). This is NOT a regression.');
+    process.exit(2);
+  }
   const result = spawnSync('docker', [
     'run', '--rm', '-v', `${root}:/usr/src:ro`, '-e', 'SONAR_TOKEN', '-e', 'SONAR_HOST_URL',
     'sonarsource/sonar-scanner-cli:latest', `-Dsonar.projectKey=${config.projectKey}`,
