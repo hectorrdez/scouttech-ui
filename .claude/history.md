@@ -26,3 +26,4 @@ id|slug|state|role|commit|commit_url
 020|coverage-pipeline|ENDED|frontend|f945ccc|https://github.com/hectorrdez/scouttech-ui/commit/f945ccc
 023|scoutmap-theme|ENDED|frontend|
 024|scoutmap-product-mark|ENDED|frontend|6769fb8|https://github.com/hectorrdez/scouttech-ui/commit/6769fb8
+025|ui-gate-delegation|TESTING|frontend

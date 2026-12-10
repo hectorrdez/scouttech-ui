@@ -286,6 +286,16 @@ This repo is a **library**, not a deployed app: no Dokploy, no PRE/PRO environme
 - Consumer apps never patch a local copy: a change an app needs becomes a new feature here and a new `v0.x.y` tag.
 - Kanban: `pre` stage = committed on `main` (tests green); `pro` stage = pushed + tag pushed; `done` = user confirms an app consumes the tag.
 
+## UI/E2E tests
+
+UI/E2E scenarios for this product live in **09-scouttech-testing** (`features/scouttech-ui/`, tag `@scouttech-ui`), not in this repo (card SCOUT-518). `test.cjs` keeps typecheck, lint, build, Vitest coverage and the Sonar inputs; the local Playwright demo specs in `e2e/` stay as they are.
+
+- New UI journeys: create a card with label `repo:scouttech-testing-fw` and add the scenario in 09. Do not add UI scenarios to this repo.
+- Run against this branch's local demo server (use the session's `E2E_PORT`, e.g. 5183):
+  `E2E_PORT=5183 node .claude/scripts/ui-gate.cjs`
+  It runs 09 with `PRODUCT=scouttech-ui ENV=local BASE_URL=http://127.0.0.1:5183 HEADLESS=true`, starts the demo server only if none answers on that port, and returns 09's exit code. 09 is found through `SCOUTTECH_TESTING_DIR`, else the sibling folder `09-scouttech-testing` of the main clone.
+- Run against PRE after a dev deploy: in 09, `PRODUCT=scouttech-ui ENV=pre npm run test:product` (needs 09's PRE credentials in its `.env`). The Jenkins PRE pipeline runs the same suite on schedule.
+
 ## Library rules
 
 - Every new or changed exported component must be added to `demo/App.tsx` with all its variants, sizes and states (disabled, loading, hint/error, focus). Run it locally with `npm run demo` (no deploy).
