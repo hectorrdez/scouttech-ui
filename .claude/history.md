@@ -27,4 +27,4 @@ id|slug|state|role|commit|commit_url
 023|scoutmap-theme|ENDED|frontend|
 024|scoutmap-product-mark|ENDED|frontend|6769fb8|https://github.com/hectorrdez/scouttech-ui/commit/6769fb8
 025|ui-gate-delegation|ENDED|frontend|67b34b3|https://github.com/hectorrdez/scouttech-ui/commit/67b34b3
-026|scoutride-theme|ENDED|frontend|
+026|scoutride-theme|ENDED|frontend|17cd383|https://github.com/hectorrdez/scouttech-ui/commit/17cd383
