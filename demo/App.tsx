@@ -62,18 +62,20 @@ import scoutlogTheme from "../themes/scoutlog.css?raw";
 import scoutpulseTheme from "../themes/scoutpulse.css?raw";
 import scouttechTheme from "../themes/scouttech.css?raw";
 import scoutmapTheme from "../themes/scoutmap.css?raw";
+import scoutrideTheme from "../themes/scoutride.css?raw";
 
 const PALETTE_KEY = "scouttech-ui-demo-palette";
 const THEME_KEY = "scouttech-ui-demo-theme";
 const EMBED_KEY_PREFIX = "scouttech-ui-demo-embed-";
-type Palette = "scoutgroup" | "scoutlog" | "scoutpulse" | "scouttech" | "scoutmap";
-const palettes: Palette[] = ["scoutgroup", "scoutlog", "scoutpulse", "scouttech", "scoutmap"];
+type Palette = "scoutgroup" | "scoutlog" | "scoutpulse" | "scouttech" | "scoutmap" | "scoutride";
+const palettes: Palette[] = ["scoutgroup", "scoutlog", "scoutpulse", "scouttech", "scoutmap", "scoutride"];
 const paletteNames: Record<Palette, string> = {
   scoutgroup: "ScoutGroup",
   scoutlog: "ScoutLog",
   scoutpulse: "ScoutPulse",
   scouttech: "ScoutTech",
   scoutmap: "ScoutMap",
+  scoutride: "ScoutRide",
 };
 const brandThemes: Record<Palette, string> = {
   scoutgroup: scoutgroupTheme,
@@ -81,6 +83,7 @@ const brandThemes: Record<Palette, string> = {
   scoutpulse: scoutpulseTheme,
   scouttech: scouttechTheme,
   scoutmap: scoutmapTheme,
+  scoutride: scoutrideTheme,
 };
 const isPalette = (value: string | null): value is Palette =>
   palettes.includes(value as Palette);
@@ -159,7 +162,7 @@ const variants: ButtonVariant[] = ["primary", "secondary", "outline", "ghost", "
 const sizes: ButtonSize[] = ["sm", "md"];
 const cardVariants: CardVariant[] = ["elevated", "tonal", "outlined"];
 const markSizes = [16, 24, 32, 64];
-const loginProducts: Product[] = ["scouttech", "scoutgroup", "scoutlog", "scoutpulse", "scoutconnect", "scoutmap"];
+const loginProducts: Product[] = ["scouttech", "scoutgroup", "scoutlog", "scoutpulse", "scoutconnect", "scoutmap", "scoutride"];
 const publicNav = [
   { label: "Productos", to: "/productos" },
   { label: "Precios", to: "/precios" },
