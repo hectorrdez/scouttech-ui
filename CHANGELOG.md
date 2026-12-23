@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- ScoutRide light and dark brand theme and product mark (SCOUT-728).
+
 ## [0.14.0] - 2026-11-18
 
 ### Added

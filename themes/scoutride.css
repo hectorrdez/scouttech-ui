@@ -1,0 +1,24 @@
+/*
+ * ScoutRide brand theme for scouttech-ui (v0.13.0).
+ * Import after the base tokens, in your app CSS:
+ *   @import "scouttech-ui/tokens.css";
+ *   @import "scouttech-ui/themes/scoutride.css";
+ * Brand scale only. Unlayered on purpose: it beats the base in @layer theme.
+ */
+:root {
+  --ui-primary: #0f766e;
+  --ui-on-primary: #ffffff;
+  --ui-primary-hover: #115e59;
+  --ui-primary-active: #134e4a;
+  --ui-primary-ink: #0f766e;
+  --ui-primary-soft: #ccfbf1;
+}
+
+html[data-theme="dark"] {
+  --ui-primary: #2dd4bf;
+  --ui-on-primary: #042f2e;
+  --ui-primary-hover: #5eead4;
+  --ui-primary-active: #14b8a6;
+  --ui-primary-ink: #2dd4bf;
+  --ui-primary-soft: #0b3b37;
+}

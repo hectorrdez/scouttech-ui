@@ -54,6 +54,7 @@ describe("ProductMark", () => {
       scoutpulse: "ScoutPulse",
       scoutconnect: "ScoutConnect",
       scoutmap: "ScoutMap",
+      scoutride: "ScoutRide",
     });
   });
 
@@ -87,6 +88,29 @@ describe("ProductMark", () => {
   it("gives the scoutmap mark the brand colour by default", () => {
     const { container } = render(<ProductMark product="scoutmap" />);
     expect(container.querySelector("svg")).toHaveClass("text-ui-brand-scoutmap");
+  });
+
+  it("renders the scoutride glyph as one ink with no mask", () => {
+    const { container } = render(<ProductMark product="scoutride" tone="inherit" className="text-ui-primary" />);
+    const svg = container.querySelector("svg");
+    expect(svg).toHaveAttribute("data-product", "scoutride");
+    expect(svg).toHaveClass("text-ui-primary");
+    expect(svg).not.toHaveClass("text-ui-brand-scoutride");
+    expect(container.querySelectorAll("mask")).toHaveLength(0);
+    expect(container.querySelectorAll("path")).toHaveLength(3);
+    for (const path of container.querySelectorAll("path")) expect(path).toHaveAttribute("stroke", "currentColor");
+    const circles = [...container.querySelectorAll("circle")];
+    expect(circles).toHaveLength(2);
+    for (const circle of circles) {
+      expect(circle).toHaveAttribute("fill", "none");
+      expect(circle).toHaveAttribute("stroke", "currentColor");
+      expect(circle).toHaveAttribute("r", "5.5");
+    }
+  });
+
+  it("gives the scoutride mark the brand colour by default", () => {
+    const { container } = render(<ProductMark product="scoutride" />);
+    expect(container.querySelector("svg")).toHaveClass("text-ui-brand-scoutride");
   });
 
   it("gives two scoutpulse instances different mask ids that the rect references", () => {
