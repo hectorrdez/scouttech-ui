@@ -30,7 +30,7 @@ export type GuidedTourOptions = {
 
 export type GuidedTourStartResult =
   | { started: true; steps: number }
-  | { started: false; reason: "no-target" | "blocked" };
+  | { started: false; reason: "no-target" | "blocked" | "unavailable" };
 
 const defaultLabels: EngineLabels = {
   next: "Siguiente",
@@ -55,7 +55,8 @@ function prefersReducedMotion(): boolean {
 /**
  * Starts a guided tour over the page's `data-tour` targets. Steps with a missing target (or a
  * route other than the current one) are left out. If no step is left, or a modal or another tour
- * is open, nothing starts and the result says why. driver.js loads only when a tour starts.
+ * is open, nothing starts and the result says why. If driver.js cannot load or start, the result is
+ * "unavailable" and a later tour can still start. driver.js loads only when a tour starts.
  */
 export async function startGuidedTour(options: GuidedTourOptions): Promise<GuidedTourStartResult> {
   if (running || document.querySelector(blockingSelector)) return { started: false, reason: "blocked" };
@@ -70,18 +71,23 @@ export async function startGuidedTour(options: GuidedTourOptions): Promise<Guide
   if (steps.length === 0) return { started: false, reason: "no-target" };
 
   running = true;
-  const { runTour } = await import("./guided-tour-engine.js");
   const labels: EngineLabels = { ...defaultLabels, ...options.labels };
   const tour = { key: options.key, version: options.version };
-  runTour({
-    steps,
-    labels,
-    reducedMotion: prefersReducedMotion(),
-    onEnd: (outcome: EngineOutcome) => {
-      running = false;
-      if (outcome === "finished") options.onFinished?.(tour);
-      else options.onSkipped?.(tour);
-    },
-  });
+  try {
+    const { runTour } = await import("./guided-tour-engine.js");
+    runTour({
+      steps,
+      labels,
+      reducedMotion: prefersReducedMotion(),
+      onEnd: (outcome: EngineOutcome) => {
+        running = false;
+        if (outcome === "finished") options.onFinished?.(tour);
+        else options.onSkipped?.(tour);
+      },
+    });
+  } catch {
+    running = false;
+    return { started: false, reason: "unavailable" };
+  }
   return { started: true, steps: steps.length };
 }

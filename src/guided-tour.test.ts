@@ -32,6 +32,7 @@ type FakeDriver = {
 
 const fake = vi.hoisted(() => ({
   factoryCalls: 0,
+  failNextDriver: false,
   config: undefined as FakeDriverConfig | undefined,
   instance: undefined as FakeDriver | undefined,
 }));
@@ -40,6 +41,10 @@ vi.mock("driver.js", () => {
   fake.factoryCalls += 1;
   return {
     driver: (config: FakeDriverConfig): FakeDriver => {
+      if (fake.failNextDriver) {
+        fake.failNextDriver = false;
+        throw new Error("driver failed");
+      }
       let index = 0;
       let destroyed = false;
       const total = config.steps.length;
@@ -126,8 +131,19 @@ describe("guided tour", () => {
     document.body.innerHTML = "";
   });
 
-  it("loads driver.js only when a tour starts", () => {
+  it("loads driver.js only when a tour starts", async () => {
     expect(fake.factoryCalls).toBe(0);
+    await startGuidedTour({ key: "k", version: 1, steps });
+    expect(fake.factoryCalls).toBe(1);
+  });
+
+  it("reports unavailable when driver.js fails to start, and a later tour still starts", async () => {
+    fake.failNextDriver = true;
+    const onSkipped = vi.fn();
+    const first = await startGuidedTour({ key: "k", version: 1, steps, onSkipped });
+    expect(first).toEqual({ started: false, reason: "unavailable" });
+    expect(onSkipped).not.toHaveBeenCalled();
+    expect(await startGuidedTour({ key: "k", version: 1, steps })).toEqual({ started: true, steps: 3 });
   });
 
   it("starts with the steps whose target exists and reports their count", async () => {
