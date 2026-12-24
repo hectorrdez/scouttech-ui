@@ -10,6 +10,7 @@ import {
   NoLicensePage,
   SCOUTTECH_PATHS,
   scouttechUrl,
+  startGuidedTour,
   LegalLayout,
   PublicFooter,
   PublicHeader,
@@ -397,6 +398,7 @@ function Demo() {
   const [modalSize, setModalSize] = useState<ModalSize | null>(null);
   const [tab, setTab] = useState("uno");
   const [cookieResult, setCookieResult] = useState<CookieConsentValues | null>(null);
+  const [tourResult, setTourResult] = useState("");
 
   useEffect(() => {
     document.documentElement.dataset.demo = palette;
@@ -1071,6 +1073,52 @@ function Demo() {
             labels={{ group: "Apariencia", light: "Claro", dark: "Oscuro", system: "Automático" }}
           />
           <ThemeState />
+        </div>
+      </Section>
+
+      <Section title="Guided tour">
+        <div className="flex flex-col gap-3">
+          <p className="text-sm text-ui-on-surface-muted">
+            Recorrido guiado sobre los elementos con data-tour. El tercer paso apunta a un destino que no existe y se omite.
+          </p>
+          <nav className="flex flex-wrap gap-2" aria-label="Demo de recorrido">
+            <Button type="button" variant="secondary" size="sm" data-tour="tour-menu">
+              Menú
+            </Button>
+            <Button type="button" variant="secondary" size="sm" data-tour="tour-cards">
+              Tarjetas
+            </Button>
+            <Button type="button" variant="secondary" size="sm" data-tour="tour-help">
+              Ayuda
+            </Button>
+          </nav>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => {
+                void startGuidedTour({
+                  key: "demo",
+                  version: 1,
+                  steps: [
+                    { target: "tour-menu", title: "Menú", body: "Aquí están las secciones principales." },
+                    { target: "tour-cards", title: "Tarjetas", body: "Tus datos se muestran en tarjetas." },
+                    { target: "tour-help", title: "Ayuda", body: "Pide ayuda en cualquier momento." },
+                    { target: "tour-missing", title: "Inexistente", body: "Este paso no se muestra." },
+                  ],
+                  onFinished: () => setTourResult("Recorrido terminado"),
+                  onSkipped: () => setTourResult("Recorrido omitido"),
+                }).then((result) => {
+                  setTourResult(result.started ? `Recorrido iniciado (${result.steps} pasos)` : `No inicia: ${result.reason}`);
+                });
+              }}
+            >
+              Iniciar recorrido
+            </Button>
+            <p data-testid="tour-result" className="text-sm text-ui-on-surface-muted">
+              {tourResult}
+            </p>
+          </div>
         </div>
       </Section>
         </>

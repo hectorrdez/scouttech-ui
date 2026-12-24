@@ -86,3 +86,10 @@ export { LegalLayout } from "./LegalLayout.js";
 export type { LegalLayoutProps } from "./LegalLayout.js";
 export type { ShellLinkDef } from "./ShellLink.js";
 export { scouttechUrl, SCOUTTECH_PATHS } from "./scouttechUrl.js";
+export { startGuidedTour } from "./guided-tour.js";
+export type {
+  GuidedTourLabels,
+  GuidedTourOptions,
+  GuidedTourStartResult,
+  GuidedTourStep,
+} from "./guided-tour.js";

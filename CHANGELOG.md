@@ -5,8 +5,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-24
+
 ### Added
 - ScoutRide light and dark brand theme and product mark (SCOUT-728).
+- `startGuidedTour` (feature 027, SCOUT-761): shared onboarding tour on driver.js, themed with the ScoutTech tokens, with keyboard and focus handling, reduced-motion support and Spanish default labels. driver.js loads only when a tour starts. The library stores nothing: the product keeps the seen state in the `onFinished` and `onSkipped` callbacks.
+  Targets are `data-tour` attributes, never classes. Usage:
+
+```tsx
+import { startGuidedTour } from "scouttech-ui";
+
+const result = await startGuidedTour({
+  key: "scoutgroup-management",
+  version: 1,
+  steps: [
+    { target: "menu", title: "Menú", body: "Aquí están las secciones." },
+    { target: "events", title: "Eventos", body: "Crea y sigue tus eventos." },
+  ],
+  onFinished: ({ key, version }) => saveSeen(key, version),
+  onSkipped: ({ key, version }) => saveSeen(key, version),
+});
+// result: { started: true, steps } | { started: false, reason: "no-target" | "blocked" }
+```
+
+Steps with a missing target are left out; with no valid step nothing starts. A step `route` keeps it only on that pathname; the helper never navigates.
+
 
 ## [0.14.0] - 2026-11-18
 
