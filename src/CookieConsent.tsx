@@ -43,6 +43,9 @@ function resolveValues(
 }
 
 /**
+ * @deprecated Use CookieBanner and the shared cookie functions (readCookieConsent, writeCookieConsent).
+ * Kept until every app has changed to CookieBanner.
+ *
  * Cookie preferences dialog (modal). Persistence is the app's job: store the values in onSubmit.
  * Focuses itself on mount and renders its own backdrop.
  */

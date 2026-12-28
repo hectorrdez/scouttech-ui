@@ -3,6 +3,9 @@ import * as field from "./Field.js";
 import {
   Card,
   CookieConsent,
+  CookieBanner,
+  readCookieConsent,
+  writeCookieConsent,
   AuthBrandHeader,
   ProductMark,
   StatCard,
@@ -22,6 +25,12 @@ import {
 } from "./index.js";
 
 describe("root barrel exports the cards", () => {
+  it("exports CookieBanner and the shared cookie functions", () => {
+    expect(typeof CookieBanner).toBe("function");
+    expect(typeof readCookieConsent).toBe("function");
+    expect(typeof writeCookieConsent).toBe("function");
+  });
+
   it("exports Card, StatCard, CookieConsent and cardClassName", () => {
     expect(typeof Card).toBe("function");
     expect(typeof StatCard).toBe("function");

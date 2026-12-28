@@ -8,6 +8,18 @@ export { Card, cardClassName } from "./Card.js";
 export type { CardProps, CardVariant } from "./Card.js";
 export { StatCard } from "./StatCard.js";
 export type { StatCardProps } from "./StatCard.js";
+export { CookieBanner } from "./CookieBanner.js";
+export type { CookieBannerProps } from "./CookieBanner.js";
+export {
+  buildCookieConsentHeader,
+  COOKIE_CONSENT_NAME,
+  readCookieConsent,
+  writeCookieConsent,
+} from "./consentCookie.js";
+export type {
+  CookieConsentChoice,
+  StoredCookieConsent,
+} from "./consentCookie.js";
 export { CookieConsent } from "./CookieConsent.js";
 export type {
   CookieConsentProps,

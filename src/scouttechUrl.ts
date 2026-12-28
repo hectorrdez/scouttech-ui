@@ -10,6 +10,8 @@ export const SCOUTTECH_PATHS = {
   privacy: "/legal/privacidad",
   cookies: "/legal/cookies",
   terms: "/legal/terminos",
+  legalNotice: "/legal/aviso-legal",
+  minors: "/legal/menores",
 } as const;
 
 /** Absolute URL in ScoutTech. Pure: the app passes its own base (e.g. `import.meta.env.VITE_SCOUTTECH_URL`). */

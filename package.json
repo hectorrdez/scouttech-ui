@@ -1,6 +1,6 @@
 {
   "name": "scouttech-ui",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "Shared design tokens and React controls for the ScoutTech apps",
   "type": "module",
   "license": "UNLICENSED",
@@ -40,6 +40,14 @@
     "./StatCard": {
       "types": "./dist/StatCard.d.ts",
       "default": "./dist/StatCard.js"
+    },
+    "./CookieBanner": {
+      "types": "./dist/CookieBanner.d.ts",
+      "default": "./dist/CookieBanner.js"
+    },
+    "./consentCookie": {
+      "types": "./dist/consentCookie.d.ts",
+      "default": "./dist/consentCookie.js"
     },
     "./CookieConsent": {
       "types": "./dist/CookieConsent.d.ts",

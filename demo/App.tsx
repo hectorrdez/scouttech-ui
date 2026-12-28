@@ -28,6 +28,7 @@ import {
   ButtonLink,
   ButtonToogle,
   Card,
+  CookieBanner,
   CookieConsent,
   ProductMark,
   FieldError,
@@ -395,6 +396,8 @@ function Demo() {
   const [compare, setCompare] = useState(false);
   const [notify, setNotify] = useState(true);
   const [cookiesOpen, setCookiesOpen] = useState(false);
+  const [bannerOpen, setBannerOpen] = useState(false);
+  const [bannerResult, setBannerResult] = useState<{ technical: true; analysis: boolean } | null>(null);
   const [modalSize, setModalSize] = useState<ModalSize | null>(null);
   const [tab, setTab] = useState("uno");
   const [cookieResult, setCookieResult] = useState<CookieConsentValues | null>(null);
@@ -787,6 +790,26 @@ function Demo() {
         {cookieResult && (
           <p data-testid="cookie-result" className="text-sm text-ui-on-surface-muted">
             Preferencias: {JSON.stringify(cookieResult)}
+          </p>
+        )}
+      </Section>
+
+      <Section title="CookieBanner">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button onClick={() => setBannerOpen(true)}>Mostrar banner de cookies</Button>
+        </div>
+        {bannerOpen && (
+          <CookieBanner
+            policyHref="https://scouttech.example/legal/cookies"
+            onSubmit={(choice) => {
+              setBannerOpen(false);
+              setBannerResult(choice);
+            }}
+          />
+        )}
+        {bannerResult && (
+          <p className="text-sm text-ui-on-surface-muted">
+            Elección: {JSON.stringify(bannerResult)}
           </p>
         )}
       </Section>

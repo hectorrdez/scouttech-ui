@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-28
+
+### Added
+- `CookieBanner` (SCOUT-960): shared cookie banner with the approved texts (legal/drafts/cookies-v2.md, section Banner). Aceptar, Rechazar and Configurar; settings view with Necesarias (always on) and Analíticas (off by default). No marketing category. Props: `policyHref`, `saved`, `onSubmit`, `openInSettings`. Stays at the bottom: nothing optional loads before an answer; focus moves in on mount and returns on unmount.
+- `readCookieConsent`, `writeCookieConsent`, `buildCookieConsentHeader`, `COOKIE_CONSENT_NAME`: shared `cookie_consent` cookie (1 year, path /, SameSite Lax, Secure on https). An old marketing value is ignored and the rest of the answer is kept.
+- `SCOUTTECH_PATHS.legalNotice` (`/legal/aviso-legal`) and `SCOUTTECH_PATHS.minors` (`/legal/menores`).
+
+### Deprecated
+- `CookieConsent`: use `CookieBanner`. Kept until every app has changed.
+
 ## [0.15.0] - 2026-12-24
 
 ### Added
