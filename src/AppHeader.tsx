@@ -171,10 +171,14 @@ export function AppHeader(props: AppHeaderProps) {
   const searchId = useId();
   const location = useLocation();
 
-  // Route change closes every layer.
+  // Any navigation, query or hash included, closes the menus.
   useEffect(() => {
     setAccountOpen(false);
     setNavOpen(false);
+  }, [location.key]);
+
+  // The search row only closes on a new page: a live search may rewrite the query while typing.
+  useEffect(() => {
     setSearchOpen(false);
   }, [location.pathname]);
 
@@ -363,7 +367,12 @@ export function AppHeader(props: AppHeaderProps) {
           </ButtonLink>
         )}
 
-        {themeToggle && <ThemeToggle className="hidden md:inline-flex" />}
+        {themeToggle && (
+          // Wrapper: ThemeToggle sets its own display, which would beat a `hidden` passed to it.
+          <div className="hidden md:flex">
+            <ThemeToggle />
+          </div>
+        )}
 
         {actions}
         {notifications}

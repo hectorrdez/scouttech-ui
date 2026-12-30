@@ -29,3 +29,4 @@ id|slug|state|role|commit|commit_url
 025|ui-gate-delegation|ENDED|frontend|67b34b3|https://github.com/hectorrdez/scouttech-ui/commit/67b34b3
 026|scoutride-theme|ENDED|frontend|17cd383|https://github.com/hectorrdez/scouttech-ui/commit/17cd383
 027|guided-tour|ENDED|frontend|3977029|https://github.com/hectorrdez/scouttech-ui/commit/3977029
+028|app-header|IN_PROCESS|frontend|

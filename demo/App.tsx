@@ -1,4 +1,4 @@
-import { CalendarDays, LayoutDashboard, Bell, Mail, Search, Settings, Trash2, Plus, Users, Wallet } from "lucide-react";
+import { CalendarDays, LayoutDashboard, Bell, ChevronDown, Mail, Search, Settings, Trash2, Plus, Users, Wallet } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { MemoryRouter } from "react-router-dom";
 import {
@@ -392,23 +392,32 @@ function AsideDemo() {
   );
 }
 
-const appHeaderInput = "h-10 w-full rounded-ui-control border border-ui-outline bg-ui-surface px-3 text-sm text-ui-on-surface";
+const appHeaderInput = "h-10 w-full rounded-ui-control border border-ui-outline bg-ui-surface px-3 text-sm text-ui-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-focus";
+const cxDemoSwitcher =
+  "flex h-10 max-w-40 items-center gap-2 rounded-ui-control px-2 text-sm text-ui-on-surface hover:bg-ui-surface-hover lg:max-w-64 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-focus";
+const appHeaderSearchButton =
+  "inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-ui-control text-sm text-ui-on-surface-muted hover:bg-ui-surface-hover sm:px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-focus";
 const appHeaderIconButton =
-  "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-ui-control text-ui-on-surface-muted hover:bg-ui-surface-hover";
+  "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-ui-control text-ui-on-surface-muted hover:bg-ui-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-focus";
 
 /** One AppHeader per product with realistic content: long names, long organisation, moderator navigation. */
-function AppHeaderDemo() {
+function appHeaderExamples(): Array<{ key: Palette; header: ReactNode }> {
   const noop = () => {};
-  const examples: Array<{ key: string; header: ReactNode }> = [
+  return [
     {
       key: "scouttech",
       header: (
         <AppHeader
           product="scouttech"
-          tagline="by ScoutTech"
           sticky={false}
           menu={{ onOpen: noop, hideFrom: "md" }}
-          context={<span className="text-sm text-ui-on-surface-muted">Organización: Grupo Scout San Jorge de Villa Nueva</span>}
+          context={
+            <button type="button" className={cxDemoSwitcher}>
+              <Users size={18} aria-hidden className="shrink-0" />
+              <span className="truncate max-sm:sr-only">Grupo Scout San Jorge de Villa Nueva</span>
+              <ChevronDown size={16} aria-hidden className="shrink-0" />
+            </button>
+          }
           account={{
             name: "María Fernández de la Cuesta",
             detail: "maria.fernandez@example.com",
@@ -500,7 +509,7 @@ function AppHeaderDemo() {
             { label: "Soporte", to: "/soporte", secondary: true },
           ]}
           actions={
-            <button type="button" className={appHeaderIconButton}>
+            <button type="button" className={appHeaderSearchButton}>
               <Search size={18} aria-hidden />
               <span className="max-sm:sr-only">Buscar en el mapa</span>
             </button>
@@ -542,16 +551,53 @@ function AppHeaderDemo() {
       ),
     },
   ];
+}
+
+/** The bar follows the viewport breakpoints, so it breaks out of the narrow demo column. */
+function AppHeaderDemo() {
   return (
     <div className="flex flex-col gap-6">
-      {examples.map(({ key, header }) => (
-        <div key={key} data-testid={`app-header-demo-${key}`} className="overflow-hidden rounded-ui-card border border-ui-outline">
+      {appHeaderExamples().map(({ key, header }) => (
+        <div
+          key={key}
+          data-testid={`app-header-demo-${key}`}
+          className="-mx-4 max-[359px]:overflow-x-auto border-y border-ui-outline md:relative md:left-1/2 md:mx-0 md:w-[calc(100vw-2rem)] md:-translate-x-1/2"
+        >
           {header}
         </div>
       ))}
     </div>
   );
 }
+
+/** `?appheader=<brand>&theme=light|dark`: one bar at full page width, as a product renders it. */
+function AppHeaderPage({ product }: { product: Palette }) {
+  useEffect(() => {
+    document.documentElement.dataset.demo = product;
+    applyBrandTheme(product);
+  }, [product]);
+  return (
+    <div data-testid={`app-header-demo-${product}`} className="min-h-screen">
+      {appHeaderExamples().find((example) => example.key === product)?.header}
+      <main className="p-4 text-sm text-ui-on-surface-muted">Contenido de la página de {paletteNames[product]}.</main>
+    </div>
+  );
+}
+
+function readAppHeaderPage(): { product: Palette; theme: "light" | "dark"; storageKey: string } | null {
+  const params = new URLSearchParams(window.location.search);
+  const product = params.get("appheader");
+  if (!isPalette(product)) return null;
+  const theme = params.get("theme") === "dark" ? "dark" : "light";
+  const storageKey = `${EMBED_KEY_PREFIX}appheader-${product}-${theme}`;
+  try {
+    localStorage.setItem(storageKey, theme);
+  } catch {
+    // Storage blocked: the page still renders with the forced mode.
+  }
+  return { product, theme, storageKey };
+}
+const appHeaderPage = readAppHeaderPage();
 
 function Demo() {
   const [palette, setPalette] = useState<Palette>(() => embedConfig?.palette ?? readInitialPalette());
@@ -1320,12 +1366,16 @@ export default function App() {
   return (
     <MemoryRouter>
       <ThemeProvider
-        storageKey={embedConfig?.storageKey ?? THEME_KEY}
-        defaultMode={embedConfig?.theme ?? "system"}
+        storageKey={appHeaderPage?.storageKey ?? embedConfig?.storageKey ?? THEME_KEY}
+        defaultMode={appHeaderPage?.theme ?? embedConfig?.theme ?? "system"}
       >
-        <main>
-          <Demo />
-        </main>
+        {appHeaderPage ? (
+          <AppHeaderPage product={appHeaderPage.product} />
+        ) : (
+          <main>
+            <Demo />
+          </main>
+        )}
       </ThemeProvider>
     </MemoryRouter>
   );
