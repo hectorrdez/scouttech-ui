@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-30
+
+### Added
+
+- `AppHeader`: the signed-in bar shared by every product (brand block, sidebar or navigation menu, context, search, primary action, theme toggle, actions, notifications and account menu). Also exported as `scouttech-ui/AppHeader`.
+
 ## [0.16.0] - 2026-12-28
 
 ### Added

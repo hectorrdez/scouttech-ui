@@ -274,6 +274,20 @@ node -e 'import("scouttech-ui/theme").then(m=>console.log(m.themeInitScript("sco
 
 `useTheme()` returns `{ mode, resolved, setMode }` and throws outside the provider.
 
+## App header (signed in)
+
+`AppHeader` is the bar every product shows after sign-in: 64 px high, same brand block and account menu everywhere. The product fills the slots: `menu` (sidebar drawer button) or `nav` (header navigation), `context`, `search`, `primaryAction`, `actions`, `notifications` and `account`.
+
+```tsx
+<AppHeader
+  product="scoutlog"
+  menu={{ onOpen: openSidebar }}
+  account={{ name: user.name, items: [{ label: "Mi perfil", to: "/perfil" }], onSignOut: logout }}
+/>
+```
+
+See every example with `npm run demo` (one bar at full width: `?appheader=scoutlog&theme=dark`).
+
 ## Components
 
 | Export | Props | Notes |

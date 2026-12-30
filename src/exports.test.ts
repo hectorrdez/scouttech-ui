@@ -17,6 +17,7 @@ import {
   controlErrorClassName,
   controlMandatoryClassName,
   PublicHeader,
+  AppHeader,
   PublicFooter,
   LegalLayout,
   scouttechUrl,
@@ -45,6 +46,12 @@ describe("root barrel exports the product marks", () => {
     expect(typeof AuthBrandHeader).toBe("function");
     expect(products).toEqual(["scouttech", "scoutgroup", "scoutlog", "scoutpulse", "scoutconnect", "scoutmap", "scoutride"]);
     expect(Object.keys(productNames)).toEqual([...products]);
+  });
+});
+
+describe("root barrel exports the app header", () => {
+  it("exports AppHeader", () => {
+    expect(typeof AppHeader).toBe("function");
   });
 });
 
