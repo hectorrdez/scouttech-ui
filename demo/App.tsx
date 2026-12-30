@@ -405,6 +405,7 @@ function AppHeaderDemo() {
       header: (
         <AppHeader
           product="scouttech"
+          tagline="by ScoutTech"
           sticky={false}
           menu={{ onOpen: noop, hideFrom: "md" }}
           context={<span className="text-sm text-ui-on-surface-muted">Organización: Grupo Scout San Jorge de Villa Nueva</span>}

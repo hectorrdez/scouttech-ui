@@ -72,7 +72,7 @@ export type AppHeaderBaseProps = {
   product: Product;
   /** Route of the brand link. Default "/". */
   brandHref?: string;
-  /** Line under the product name. Default "by ScoutTech"; ScoutTech has none. null hides it. */
+  /** Line under the product name. Default "by ScoutTech" for every product. null hides it. */
   tagline?: ReactNode;
   /** Organisation switcher or similar, placed next to the brand. */
   context?: ReactNode;
@@ -153,7 +153,7 @@ export function AppHeader(props: AppHeaderProps) {
   const nav = props.nav;
   const text = { ...defaultLabels, ...labels };
   const name = productNames[product];
-  const shownTagline = tagline === undefined ? (product === "scouttech" ? null : "by ScoutTech") : tagline;
+  const shownTagline = tagline === undefined ? "by ScoutTech" : tagline;
   const hasSecondary = nav?.some((item) => item.secondary) ?? false;
 
   const [accountOpen, setAccountOpen] = useState(false);

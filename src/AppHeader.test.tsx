@@ -43,12 +43,10 @@ describe("AppHeader brand block", () => {
     expect(screen.getByText(name, { selector: "span" })).toBeInTheDocument();
   });
 
-  it("shows 'by ScoutTech' under the name by default, except for ScoutTech", () => {
-    const { unmount } = renderHeader({ product: "scoutgroup" });
+  it.each(["scouttech", "scoutgroup", "scoutlog"] as const)("shows by ScoutTech under the name by default for %s", (product) => {
+    const { unmount } = renderHeader({ product });
     expect(screen.getByText("by ScoutTech")).toBeInTheDocument();
     unmount();
-    renderHeader({ product: "scouttech" });
-    expect(screen.queryByText("by ScoutTech")).not.toBeInTheDocument();
   });
 
   it("hides the tagline when tagline is null and uses a custom tagline when given", () => {
