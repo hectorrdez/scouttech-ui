@@ -1,5 +1,5 @@
 import { Bell, ChevronDown, LogOut, Menu, Search, X } from "lucide-react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ButtonLink } from "./ButtonLink.js";
 import { ProductMark, productNames, type Product } from "./ProductMark.js";
@@ -159,6 +159,7 @@ export function AppHeader(props: AppHeaderProps) {
   const [accountOpen, setAccountOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
   const accountTriggerRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
@@ -217,19 +218,26 @@ export function AppHeader(props: AppHeaderProps) {
     setNavOpen(false);
   }
 
-  function onKeyDown(event: KeyboardEvent<HTMLElement>) {
-    if (event.key !== "Escape") return;
-    if (accountOpen) {
-      setAccountOpen(false);
-      accountTriggerRef.current?.focus();
-    } else if (navOpen) {
-      setNavOpen(false);
-      navTriggerRef.current?.focus();
-    } else if (searchOpen) {
-      setSearchOpen(false);
-      searchTriggerRef.current?.focus();
+  // Escape pressed inside the bar closes the open layer and returns focus to its button. A listener on the
+  // element, not an onKeyDown prop: the header itself is not an interactive control.
+  useEffect(() => {
+    const header = headerRef.current;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      if (accountOpen) {
+        setAccountOpen(false);
+        accountTriggerRef.current?.focus();
+      } else if (navOpen) {
+        setNavOpen(false);
+        navTriggerRef.current?.focus();
+      } else if (searchOpen) {
+        setSearchOpen(false);
+        searchTriggerRef.current?.focus();
+      }
     }
-  }
+    header?.addEventListener("keydown", onKeyDown);
+    return () => header?.removeEventListener("keydown", onKeyDown);
+  }, [accountOpen, navOpen, searchOpen]);
 
   function closeAccountAnd(action?: () => void) {
     return () => {
@@ -242,7 +250,7 @@ export function AppHeader(props: AppHeaderProps) {
 
   return (
     <header
-      onKeyDown={onKeyDown}
+      ref={headerRef}
       className={cx(
         "relative z-40 flex h-16 w-full shrink-0 items-center gap-2 border-b border-ui-outline bg-ui-surface px-3 text-ui-on-surface md:gap-3 md:px-6",
         sticky && "sticky top-0",
