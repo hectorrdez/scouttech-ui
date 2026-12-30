@@ -1,4 +1,4 @@
-import { CalendarDays, LayoutDashboard, Mail, Search, Settings, Trash2, Plus, Users, Wallet } from "lucide-react";
+import { CalendarDays, LayoutDashboard, Bell, Mail, Search, Settings, Trash2, Plus, Users, Wallet } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { MemoryRouter } from "react-router-dom";
 import {
@@ -14,6 +14,7 @@ import {
   LegalLayout,
   PublicFooter,
   PublicHeader,
+  AppHeader,
   FileInput,
   Skeleton,
   Table,
@@ -387,6 +388,166 @@ function AsideDemo() {
           Abrir drawer
         </Button>
       </div>
+    </div>
+  );
+}
+
+const appHeaderInput = "h-10 w-full rounded-ui-control border border-ui-outline bg-ui-surface px-3 text-sm text-ui-on-surface";
+const appHeaderIconButton =
+  "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-ui-control text-ui-on-surface-muted hover:bg-ui-surface-hover";
+
+/** One AppHeader per product with realistic content: long names, long organisation, moderator navigation. */
+function AppHeaderDemo() {
+  const noop = () => {};
+  const examples: Array<{ key: string; header: ReactNode }> = [
+    {
+      key: "scouttech",
+      header: (
+        <AppHeader
+          product="scouttech"
+          sticky={false}
+          menu={{ onOpen: noop, hideFrom: "md" }}
+          context={<span className="text-sm text-ui-on-surface-muted">Organización: Grupo Scout San Jorge de Villa Nueva</span>}
+          account={{
+            name: "María Fernández de la Cuesta",
+            detail: "maria.fernandez@example.com",
+            items: [
+              { label: "Mi perfil", onSelect: noop, testId: "profile" },
+              { label: "Seguridad y sesiones", onSelect: noop },
+              { label: "Ver tutorial", onSelect: noop },
+              { label: "Área interna", to: "/interna" },
+            ],
+            onSignOut: noop,
+          }}
+        />
+      ),
+    },
+    {
+      key: "scoutgroup",
+      header: (
+        <AppHeader
+          product="scoutgroup"
+          sticky={false}
+          menu={{ onOpen: noop, hideFrom: "md" }}
+          account={{
+            name: "María Fernández de la Cuesta",
+            detail: "Dirigente de unidad",
+            extra: (
+              <div className="px-2 text-sm">
+                <p className="font-semibold">Gestiona tu cuenta en ScoutTech</p>
+                <a className="underline" href="https://scouttech.example/cuenta">Ir a mi cuenta</a>
+              </div>
+            ),
+            items: [{ label: "Ver tutorial", onSelect: noop }],
+            onSignOut: noop,
+          }}
+        />
+      ),
+    },
+    {
+      key: "scoutlog",
+      header: (
+        <AppHeader
+          product="scoutlog"
+          sticky={false}
+          menu={{ onOpen: noop, hideFrom: "md" }}
+          search={<input type="search" aria-label="Buscar actividades" placeholder="Buscar actividades" className={appHeaderInput} />}
+          primaryAction={{ label: "Crear actividad", to: "/create", icon: <Plus size={18} aria-hidden /> }}
+          account={{
+            name: "Javier Ruiz",
+            detail: "Jefe de tropa",
+            items: [
+              { label: "Mi perfil", to: "/perfil" },
+              { label: "Ver tutorial", onSelect: noop },
+              { label: "Ayuda", to: "/support" },
+            ],
+            onSignOut: noop,
+          }}
+        />
+      ),
+    },
+    {
+      key: "scoutpulse",
+      header: (
+        <AppHeader
+          product="scoutpulse"
+          sticky={false}
+          menu={{ onOpen: noop, hideFrom: "lg", controls: "app-sidebar", expanded: false, tourTarget: "menu-toggle" }}
+          account={{
+            name: "Lucía Martín Gómez",
+            detail: "Administradora",
+            items: [{ label: "Ir a mi perfil de ScoutTech", href: "https://scouttech.example/perfil" }],
+            onSignOut: noop,
+          }}
+        />
+      ),
+    },
+    {
+      key: "scoutmap",
+      header: (
+        <AppHeader
+          product="scoutmap"
+          sticky={false}
+          nav={[
+            { label: "Mapa", to: "/mapa" },
+            { label: "Mis propuestas", to: "/propuestas" },
+            { label: "Favoritos", to: "/favoritos" },
+            { label: "Moderación", to: "/moderacion" },
+            { label: "Cómo funciona", to: "/como", secondary: true },
+            { label: "Para grupos", to: "/grupos", secondary: true },
+            { label: "Contribuir", to: "/contribuir", secondary: true },
+            { label: "Soporte", to: "/soporte", secondary: true },
+          ]}
+          actions={
+            <button type="button" className={appHeaderIconButton}>
+              <Search size={18} aria-hidden />
+              <span className="max-sm:sr-only">Buscar en el mapa</span>
+            </button>
+          }
+          notifications={
+            <button type="button" aria-label="Notificaciones" className={appHeaderIconButton}>
+              <Bell size={18} aria-hidden />
+            </button>
+          }
+          account={{
+            name: "Carlos Ortega",
+            detail: "Moderador",
+            items: [
+              { label: "Mi perfil", to: "/perfil" },
+              { label: "Ver tutorial", to: "/tutorial" },
+            ],
+            onSignOut: noop,
+          }}
+        />
+      ),
+    },
+    {
+      key: "scoutride",
+      header: (
+        <AppHeader
+          product="scoutride"
+          sticky={false}
+          nav={[
+            { label: "Campamentos", to: "/campamentos" },
+            { label: "Vehículos", to: "/vehiculos" },
+            { label: "Plazas", to: "/plazas" },
+            { label: "Rutas", to: "/rutas" },
+            { label: "Conductores", to: "/conductores" },
+            { label: "Incidencias", to: "/incidencias" },
+            { label: "Informes", to: "/informes" },
+          ]}
+          account={{ name: "Pablo Sánchez de la Torre Quintana", items: [], onSignOut: noop }}
+        />
+      ),
+    },
+  ];
+  return (
+    <div className="flex flex-col gap-6">
+      {examples.map(({ key, header }) => (
+        <div key={key} data-testid={`app-header-demo-${key}`} className="overflow-hidden rounded-ui-card border border-ui-outline">
+          {header}
+        </div>
+      ))}
     </div>
   );
 }
@@ -1032,6 +1193,10 @@ function Demo() {
 
       <Section title="PublicHeader" e2eText>
         <PublicHeaderPlayground />
+      </Section>
+
+      <Section title="AppHeader" e2eText>
+        <AppHeaderDemo />
       </Section>
 
       <Section title="PublicFooter" e2eText>

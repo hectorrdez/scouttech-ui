@@ -90,6 +90,17 @@ export { FileInput } from "./FileInput.js";
 export type { FileInputProps } from "./FileInput.js";
 export { DropdownFloating } from "./DropdownFloating.js";
 export type { DropdownFloatingProps, DropdownItemDef } from "./DropdownFloating.js";
+export { AppHeader } from "./AppHeader.js";
+export type {
+  AppHeaderProps,
+  AppHeaderBaseProps,
+  AppHeaderMenu,
+  AppHeaderNavItem,
+  AppHeaderAccount,
+  AppHeaderAccountItem,
+  AppHeaderPrimaryAction,
+  AppHeaderLabels,
+} from "./AppHeader.js";
 export { PublicHeader } from "./PublicHeader.js";
 export type { PublicHeaderProps, PublicHeaderNavItem, PublicHeaderLabels, PublicHeaderSession } from "./PublicHeader.js";
 export { PublicFooter } from "./PublicFooter.js";

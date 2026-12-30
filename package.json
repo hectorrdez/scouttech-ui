@@ -152,6 +152,10 @@
       "types": "./dist/DropdownFloating.d.ts",
       "default": "./dist/DropdownFloating.js"
     },
+    "./AppHeader": {
+      "types": "./dist/AppHeader.d.ts",
+      "default": "./dist/AppHeader.js"
+    },
     "./PublicHeader": {
       "types": "./dist/PublicHeader.d.ts",
       "default": "./dist/PublicHeader.js"
