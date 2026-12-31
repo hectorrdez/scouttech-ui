@@ -37,6 +37,7 @@ describe("AppHeader brand block", () => {
     ["scoutconnect", "ScoutConnect"],
     ["scoutmap", "ScoutMap"],
     ["scoutride", "ScoutRide"],
+    ["scoutnet", "ScoutNet"],
   ] as const)("renders the %s brand link with its name", (product, name) => {
     renderHeader({ product });
     expect(screen.getByRole("link", { name: `${name}, inicio` })).toHaveAttribute("href", "/");

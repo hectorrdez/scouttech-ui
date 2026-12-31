@@ -46,6 +46,7 @@
   --color-ui-brand-scoutconnect: var(--ui-brand-scoutconnect);
   --color-ui-brand-scoutmap: var(--ui-brand-scoutmap);
   --color-ui-brand-scoutride: var(--ui-brand-scoutride);
+  --color-ui-brand-scoutnet: var(--ui-brand-scoutnet);
 
   --animate-ui-chevron: ui-chevron 1.4s ease-in-out infinite;
   @keyframes ui-chevron {
@@ -105,6 +106,7 @@
     --ui-brand-scoutconnect: #6d28d9;
     --ui-brand-scoutmap: #c2410c;
     --ui-brand-scoutride: #0f766e;
+    --ui-brand-scoutnet: #6d28d9;
   }
 
   html[data-theme="dark"] {
@@ -142,5 +144,6 @@
     --ui-brand-scoutconnect: #a78bfa;
     --ui-brand-scoutmap: #fb923c;
     --ui-brand-scoutride: #2dd4bf;
+    --ui-brand-scoutnet: #a78bfa;
   }
 }

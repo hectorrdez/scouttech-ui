@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { cx } from "./cx.js";
 
-export const products = ["scouttech", "scoutgroup", "scoutlog", "scoutpulse", "scoutconnect", "scoutmap", "scoutride"] as const;
+export const products = ["scouttech", "scoutgroup", "scoutlog", "scoutpulse", "scoutconnect", "scoutmap", "scoutride", "scoutnet"] as const;
 export type Product = (typeof products)[number];
 
 export const productNames: Record<Product, string> = {
@@ -12,6 +12,7 @@ export const productNames: Record<Product, string> = {
   scoutconnect: "ScoutConnect",
   scoutmap: "ScoutMap",
   scoutride: "ScoutRide",
+  scoutnet: "ScoutNet",
 };
 
 export type ProductMarkProps = {
@@ -35,6 +36,7 @@ const brandClassNames: Record<Product, string> = {
   scoutconnect: "text-ui-brand-scoutconnect",
   scoutmap: "text-ui-brand-scoutmap",
   scoutride: "text-ui-brand-scoutride",
+  scoutnet: "text-ui-brand-scoutnet",
 };
 
 /** Geometry copied from brand/<product>-mark.svg (viewBox 0 0 32 32, one ink = currentColor). */
@@ -116,6 +118,17 @@ function MarkGlyph({ product, maskId }: { product: Product; maskId: string }) {
             strokeLinejoin="round"
           />
           <path d="M16 7 10 17h12L16 7Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        </>
+      );
+    case "scoutnet":
+      // Hub and three satellites joined by spokes: one ink, no mask. Geometry from brand/scoutnet-mark.svg.
+      return (
+        <>
+          <path d="M16 16 16 5.5M16 16 25.5 21.5M16 16 6.5 21.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="16" cy="16" r="4" />
+          <circle cx="16" cy="5" r="3" />
+          <circle cx="25.5" cy="22" r="3" />
+          <circle cx="6.5" cy="22" r="3" />
         </>
       );
     case "scoutride":

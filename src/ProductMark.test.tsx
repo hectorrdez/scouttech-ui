@@ -55,6 +55,7 @@ describe("ProductMark", () => {
       scoutconnect: "ScoutConnect",
       scoutmap: "ScoutMap",
       scoutride: "ScoutRide",
+      scoutnet: "ScoutNet",
     });
   });
 
@@ -106,6 +107,23 @@ describe("ProductMark", () => {
       expect(circle).toHaveAttribute("stroke", "currentColor");
       expect(circle).toHaveAttribute("r", "5.5");
     }
+  });
+
+  it("renders the scoutnet glyph as one ink with no mask", () => {
+    const { container } = render(<ProductMark product="scoutnet" tone="inherit" className="text-ui-primary" />);
+    const svg = container.querySelector("svg");
+    expect(svg).toHaveAttribute("data-product", "scoutnet");
+    expect(svg).toHaveClass("text-ui-primary");
+    expect(svg).not.toHaveClass("text-ui-brand-scoutnet");
+    expect(container.querySelectorAll("mask")).toHaveLength(0);
+    expect(container.querySelectorAll("circle")).toHaveLength(4);
+    expect(container.querySelectorAll("path")).toHaveLength(1);
+    expect(container.querySelector("path")).toHaveAttribute("stroke", "currentColor");
+  });
+
+  it("gives the scoutnet mark the brand colour by default", () => {
+    const { container } = render(<ProductMark product="scoutnet" />);
+    expect(container.querySelector("svg")).toHaveClass("text-ui-brand-scoutnet");
   });
 
   it("gives the scoutride mark the brand colour by default", () => {

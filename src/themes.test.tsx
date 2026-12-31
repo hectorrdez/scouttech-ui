@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 const repoRoot = process.cwd();
 const read = (relative: string) => readFileSync(resolve(repoRoot, relative), "utf8");
 
-const BRANDS = ["scoutgroup", "scoutlog", "scoutpulse", "scouttech", "scoutmap", "scoutride"] as const;
+const BRANDS = ["scoutgroup", "scoutlog", "scoutpulse", "scouttech", "scoutmap", "scoutride", "scoutnet"] as const;
 
 // ScoutMap-only map accents (WCAG 1.4.11: each needs 3:1 against the base surface in both modes).
 const MAP_ACCENTS = ["map-campsite", "map-route", "map-hostel", "map-verified"] as const;
@@ -92,6 +92,7 @@ const pairs: Array<{ fg: string; bg: string; min: number }> = [
   { fg: "brand-scoutconnect", bg: "surface", min: 3 },
   { fg: "brand-scoutmap", bg: "surface", min: 3 },
   { fg: "brand-scoutride", bg: "surface", min: 3 },
+  { fg: "brand-scoutnet", bg: "surface", min: 3 },
 ];
 
 const scenarios = [
@@ -130,7 +131,7 @@ describe("theme files", () => {
 
   it("@theme maps the product brand tokens and base defines them in both modes", () => {
     const theme = themeBlockMatch![1];
-    for (const product of ["scouttech", "scoutgroup", "scoutlog", "scoutpulse", "scoutride"]) {
+    for (const product of ["scouttech", "scoutgroup", "scoutlog", "scoutpulse", "scoutride", "scoutnet"]) {
       expect(theme, `--color-ui-brand-${product}`).toContain(`--color-ui-brand-${product}: var(--ui-brand-${product});`);
       for (const mode of MODES) {
         expect(base[mode], `${mode} brand-${product}`).toHaveProperty(`brand-${product}`);

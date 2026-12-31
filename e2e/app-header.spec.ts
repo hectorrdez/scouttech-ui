@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { helperSource, type Helpers } from "./demo.js";
 
-const products = ["scouttech", "scoutgroup", "scoutlog", "scoutpulse", "scoutmap", "scoutride"] as const;
+const products = ["scouttech", "scoutgroup", "scoutlog", "scoutpulse", "scoutmap", "scoutride", "scoutnet"] as const;
 type Product = (typeof products)[number];
 type Theme = "light" | "dark";
 
@@ -13,6 +13,7 @@ const names: Record<Product, string> = {
   scoutpulse: "ScoutPulse",
   scoutmap: "ScoutMap",
   scoutride: "ScoutRide",
+  scoutnet: "ScoutNet",
 };
 
 async function openHeader(page: Page, product: Product, theme: Theme = "light", width = 360) {
