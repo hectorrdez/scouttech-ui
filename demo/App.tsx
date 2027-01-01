@@ -66,12 +66,13 @@ import scoutpulseTheme from "../themes/scoutpulse.css?raw";
 import scouttechTheme from "../themes/scouttech.css?raw";
 import scoutmapTheme from "../themes/scoutmap.css?raw";
 import scoutrideTheme from "../themes/scoutride.css?raw";
+import scoutnetTheme from "../themes/scoutnet.css?raw";
 
 const PALETTE_KEY = "scouttech-ui-demo-palette";
 const THEME_KEY = "scouttech-ui-demo-theme";
 const EMBED_KEY_PREFIX = "scouttech-ui-demo-embed-";
-type Palette = "scoutgroup" | "scoutlog" | "scoutpulse" | "scouttech" | "scoutmap" | "scoutride";
-const palettes: Palette[] = ["scoutgroup", "scoutlog", "scoutpulse", "scouttech", "scoutmap", "scoutride"];
+type Palette = "scoutgroup" | "scoutlog" | "scoutpulse" | "scouttech" | "scoutmap" | "scoutride" | "scoutnet";
+const palettes: Palette[] = ["scoutgroup", "scoutlog", "scoutpulse", "scouttech", "scoutmap", "scoutride", "scoutnet"];
 const paletteNames: Record<Palette, string> = {
   scoutgroup: "ScoutGroup",
   scoutlog: "ScoutLog",
@@ -79,6 +80,7 @@ const paletteNames: Record<Palette, string> = {
   scouttech: "ScoutTech",
   scoutmap: "ScoutMap",
   scoutride: "ScoutRide",
+  scoutnet: "ScoutNet",
 };
 const brandThemes: Record<Palette, string> = {
   scoutgroup: scoutgroupTheme,
@@ -87,6 +89,7 @@ const brandThemes: Record<Palette, string> = {
   scouttech: scouttechTheme,
   scoutmap: scoutmapTheme,
   scoutride: scoutrideTheme,
+  scoutnet: scoutnetTheme,
 };
 const isPalette = (value: string | null): value is Palette =>
   palettes.includes(value as Palette);
@@ -165,7 +168,7 @@ const variants: ButtonVariant[] = ["primary", "secondary", "outline", "ghost", "
 const sizes: ButtonSize[] = ["sm", "md"];
 const cardVariants: CardVariant[] = ["elevated", "tonal", "outlined"];
 const markSizes = [16, 24, 32, 64];
-const loginProducts: Product[] = ["scouttech", "scoutgroup", "scoutlog", "scoutpulse", "scoutconnect", "scoutmap", "scoutride"];
+const loginProducts: Product[] = ["scouttech", "scoutgroup", "scoutlog", "scoutpulse", "scoutconnect", "scoutmap", "scoutride", "scoutnet"];
 const publicNav = [
   { label: "Productos", to: "/productos" },
   { label: "Precios", to: "/precios" },
@@ -545,6 +548,23 @@ function appHeaderExamples(): Array<{ key: Palette; header: ReactNode }> {
             { label: "Conductores", to: "/conductores" },
             { label: "Incidencias", to: "/incidencias" },
             { label: "Informes", to: "/informes" },
+          ]}
+          account={{ name: "Pablo Sánchez de la Torre Quintana", items: [], onSignOut: noop }}
+        />
+      ),
+    },
+    {
+      key: "scoutnet",
+      header: (
+        <AppHeader
+          product="scoutnet"
+          sticky={false}
+          nav={[
+            { label: "Inicio", to: "/" },
+            { label: "Descubrir", to: "/descubrir" },
+            { label: "Grupos", to: "/grupos" },
+            { label: "Notificaciones", to: "/notificaciones" },
+            { label: "Guardados", to: "/guardados", secondary: true },
           ]}
           account={{ name: "Pablo Sánchez de la Torre Quintana", items: [], onSignOut: noop }}
         />

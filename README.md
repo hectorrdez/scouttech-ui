@@ -152,6 +152,7 @@ The theme files are plain CSS and unlayered, so they win over the base. Import o
 | `scoutpulse` | `#c8102e` / `#ffffff` | `#ff6b81` / `#2a0510` |
 | `scoutmap` | `#c2410c` / `#ffffff` | `#fb923c` / `#431407` |
 | `scoutride` | `#0f766e` / `#ffffff` | `#2dd4bf` / `#042f2e` |
+| `scoutnet` | `#6d28d9` / `#ffffff` | `#a78bfa` / `#1e1b4b` |
 
 Each theme also sets `primary-hover`, `primary-active`, `primary-ink` and `primary-soft` for light and dark. The contrast
 test (`src/themes.test.tsx`) checks every theme and mode against the same pairs as the base.
@@ -163,6 +164,9 @@ test (`src/themes.test.tsx`) checks every theme and mode against the same pairs 
 `themes/scoutride.css` sets the brand scale only — no product-only accents. Its teal scale passes the same
 text pairs (4.5:1) in light and dark: `on-primary` 5.47:1 on `primary` in light, 7.77:1 in dark; `primary-ink` 4.94:1 on
 `primary-soft` in light, 6.65:1 in dark.
+
+`themes/scoutnet.css` (violet, ScoutNet) sets the brand scale only, like the others. Light is the ScoutNet brand primary
+`#6d28d9`, which gives 7.1:1 with white text; dark is `#a78bfa`, with `on-primary` `#1e1b4b`. Both pass the same text pairs.
 
 ## Cards
 
@@ -190,7 +194,7 @@ import { Card, StatCard, cardClassName } from "scouttech-ui";
 
 ## Product marks and login header
 
-`ProductMark` is the logo of an ecosystem product (`scouttech`, `scoutgroup`, `scoutlog`, `scoutpulse`, `scoutconnect`, `scoutmap`, `scoutride`) as inline SVG
+`ProductMark` is the logo of an ecosystem product (`scouttech`, `scoutgroup`, `scoutlog`, `scoutpulse`, `scoutconnect`, `scoutmap`, `scoutride`, `scoutnet`) as inline SVG
 with one ink (`currentColor`). Its default colour is the brand token `text-ui-brand-<product>`. Brand tokens
 `--color-ui-brand-<product>` live in `tokens.css` (light and dark) and are always present, whatever theme the app imports.
 
@@ -215,7 +219,7 @@ import { AuthBrandHeader, NoLicensePage, ProductMark } from "scouttech-ui";
 <AuthBrandHeader product="scouttech" title="Entrar" subtitle="Usa tu cuenta" />
 ```
 
-The standalone SVG files `brand/{scouttech,scoutgroup,scoutlog,scoutpulse,scoutconnect,scoutmap,scoutride}-mark.svg` (viewBox 0 0 32 32, `currentColor`)
+The standalone SVG files `brand/{scouttech,scoutgroup,scoutlog,scoutpulse,scoutconnect,scoutmap,scoutride,scoutnet}-mark.svg` (viewBox 0 0 32 32, `currentColor`)
 ship with the package: `import mark from "scouttech-ui/brand/scoutlog-mark.svg"`, or copy them. The ScoutPulse mark was added in 0.4.0.
 
 ## Cookie consent
@@ -301,7 +305,7 @@ See every example with `npm run demo` (one bar at full width: `?appheader=scoutl
 | `ThemeToggle` | `className`, `labels?: { group?, light?, dark?, system? }` | `radiogroup` with three `radio` buttons and `aria-checked`. Spanish defaults. |
 | `Card` | `variant` (`elevated` | `tonal` | `outlined`), `interactive`, plus `<div>` props | Forwards `ref`, `className`, `style` and `data-*`. `cardClassName()` returns the same classes for app elements (e.g. a link). |
 | `StatCard` | `label`, `value`, `description`, `delta`, `icon`, `footer`, `footerMeta`, `testId`, plus `Card` props | KPI tile. `icon` is decorative (`aria-hidden`). `testId` goes on the card; the figure gets `${testId}-value`. |
-| `ProductMark` | `product` (`scouttech` \| `scoutgroup` \| `scoutlog` \| `scoutpulse` \| `scoutconnect` \| `scoutmap` \| `scoutride`), `size` (default 24), `tone` (`brand` default \| `inherit`), `className` (merged), `title` | Inline SVG mark. Decorative without `title`; with `title` it is `role="img"`. `products` and `productNames` are exported. |
+| `ProductMark` | `product` (`scouttech` \| `scoutgroup` \| `scoutlog` \| `scoutpulse` \| `scoutconnect` \| `scoutmap` \| `scoutride` \| `scoutnet`), `size` (default 24), `tone` (`brand` default \| `inherit`), `className` (merged), `title` | Inline SVG mark. Decorative without `title`; with `title` it is `role="img"`. `products` and `productNames` are exported. |
 | `AuthBrandHeader` | `product`, `title`, `subtitle`, `accountInfoHref`, `accountInfoLabel`, `className` | Login heading (`h1`) with the marks row (single `aria-label`). Chevrons are animated only under `motion-safe:`. |
 | `Aside` | `header`, `items`, `sections`, `footer`, `footerItems`, `aria-label`, `collapsed`, `defaultCollapsed`, `onToggle`, `collapseLabel`, `expandLabel`, `mobileOpen`, `onCloseMobile`, `topOffset`, `className` | Sidebar nav on `ui-*` tokens. Items are `NavLink`s (`label`, `to`, `icon`, `end`, `badge`, `disabled`, `disabledReason`). Expanded `w-64`, icon rail `w-16`. Below `md` an off-canvas drawer closes on backdrop, Escape and navigation. Sticky full height by default. Must render inside a router. |
 | `CookieConsent` | `title`, `description`, `sections`, `initial`, `onSubmit`, `moreInfo`, `rejectOptionalLabel`, labels, `className` | Modal dialog with one switch per section. Focuses itself on mount. Required sections are locked on. Persisting the choice is the app's job (`onSubmit`). |

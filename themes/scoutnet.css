@@ -1,0 +1,24 @@
+/*
+ * ScoutNet brand theme for scouttech-ui (v0.18.0).
+ * Import after the base tokens, in your app CSS:
+ *   @import "scouttech-ui/tokens.css";
+ *   @import "scouttech-ui/themes/scoutnet.css";
+ * Brand scale only. Unlayered on purpose: it beats the base in @layer theme.
+ */
+:root {
+  --ui-primary: #6d28d9;
+  --ui-on-primary: #ffffff;
+  --ui-primary-hover: #5b21b6;
+  --ui-primary-active: #4c1d95;
+  --ui-primary-ink: #6d28d9;
+  --ui-primary-soft: #ede9fe;
+}
+
+html[data-theme="dark"] {
+  --ui-primary: #a78bfa;
+  --ui-on-primary: #1e1b4b;
+  --ui-primary-hover: #c4b5fd;
+  --ui-primary-active: #9f7aea;
+  --ui-primary-ink: #a78bfa;
+  --ui-primary-soft: #2e1065;
+}

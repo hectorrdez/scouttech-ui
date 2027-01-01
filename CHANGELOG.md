@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-31
+
+### Added
+
+- `themes/scoutnet.css`: ScoutNet light and dark brand theme (SCOUT-1027). Light primary `#6d28d9`, dark `#a78bfa`.
+- `ProductMark` `scoutnet` (name "ScoutNet") with the token `--color-ui-brand-scoutnet` in light and dark, and `brand/scoutnet-mark.svg` (linked nodes, one ink).
+
 ## [0.17.0] - 2026-12-30
 
 ### Added
